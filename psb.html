@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info PSB 2026/2027 | An Nida’ Islamic Boarding School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --stone-50: #fafaf9;
+      --stone-100: #f5f5f4;
+      --stone-200: #e7e5e4;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--stone-50);
+      color: var(--slate-900);
+      line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--stone-200);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-img { width: 46px; height: 46px; object-fit: contain; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--emerald-950); display: block; line-height: 1.2; }
+    .brand-sub { font-size: 0.75rem; color: var(--slate-500); display: block; }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: 0.9rem; font-weight: 600; color: var(--slate-600); }
+    .nav-links a:hover, .nav-links a.active { color: var(--emerald-800); }
+    .btn-primary {
+      background: var(--emerald-800); color: var(--white);
+      font-size: 0.875rem; font-weight: 700;
+      padding: 0.65rem 1.25rem; border-radius: 10px;
+      transition: background 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--emerald-900); }
+    .btn-amber {
+      background: var(--amber-500); color: var(--emerald-950);
+      font-size: 0.875rem; font-weight: 800;
+      padding: 0.75rem 1.35rem; border-radius: 10px;
+      transition: background 0.2s; display: inline-block;
+    }
+    .btn-amber:hover { background: var(--amber-400); }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--stone-200); padding: 0.45rem 0.65rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .mobile-menu { display: none; background: var(--white); border-top: 1px solid var(--stone-200); padding: 1rem 1.25rem; }
+    .mobile-menu a { display: block; padding: 0.6rem 0; font-weight: 600; color: var(--slate-700); border-bottom: 1px solid var(--stone-100); }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 70%, #115e59 100%);
+      color: var(--white);
+      padding: 3.75rem 0 3.25rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--amber-400);
+      font-size: 0.78rem; font-weight: 700;
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .page-header h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
+    .page-header p { color: #d1fae5; max-width: 700px; font-size: 0.98rem; }
+
+    section { padding: 3.75rem 0; }
+    .section-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald-700); margin-bottom: 0.35rem; }
+    .section-title { font-size: 1.75rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.85rem; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--stone-200);
+      border-radius: 18px; padding: 1.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    footer { background: #020617; color: #94a3b8; padding: 3.5rem 0 2rem; font-size: 0.875rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid #1e293b; }
+    .footer-title { color: var(--white); font-weight: 700; margin-bottom: 0.85rem; font-size: 0.95rem; }
+    .footer-links { list-style: none; display: grid; gap: 0.5rem; }
+    .footer-links a:hover { color: var(--white); }
+    .copyright { text-align: center; padding-top: 1.5rem; font-size: 0.8rem; color: #64748b; }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+      .grid-2, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 1.8rem; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Logo An Nida IBS" class="brand-img" />
+        <div>
+          <span class="brand-title">An Nida' IBS</span>
+          <span class="brand-sub">Selomerto, Wonosobo</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="profil.html" class="">Profil &amp; Sejarah</a>
+        <a href="pendidikan.html" class="">Pendidikan (KMI)</a>
+        <a href="program.html" class="">Program</a>
+        <a href="prestasi.html" class="">Prestasi</a>
+      </nav>
+      <a href="psb.html" class="btn-primary nav-cta">Info PSB 2026</a>
+      <button class="menu-toggle" onclick="toggleMenu()">Menu</button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil &amp; Sejarah</a>
+      <a href="pendidikan.html">Pendidikan (KMI)</a>
+      <a href="program.html">Program Unggulan</a>
+      <a href="prestasi.html">Prestasi Santri</a>
+      <a href="psb.html" style="color: var(--emerald-800);">Info PSB 2026</a>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <span class="badge">Tahun Ajaran 2026/2027</span>
+      <h1>Penerimaan Santri Baru (PSB)</h1>
+      <p>Informasi jadwal pendaftaran, persyaratan calon santri, kelengkapan berkas, serta formulir pendaftaran online jenjang SMP dan SMA.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="grid-3" style="margin-bottom:2.5rem;">
+        <div class="card" style="border-left: 4px solid var(--emerald-700);">
+          <span class="section-tag">Waktu Pendaftaran</span>
+          <h3 style="font-size:1.2rem; font-weight:800;">April – Juli 2026</h3>
+          <p style="font-size:0.88rem; color:var(--slate-600); margin-top:0.3rem;">Pendaftaran dibuka setiap hari secara online maupun datang langsung ke sekretariat pesantren.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--amber-500);">
+          <span class="section-tag">Jenjang Dibuka</span>
+          <h3 style="font-size:1.2rem; font-weight:800;">SMP &amp; SMA Terpadu</h3>
+          <p style="font-size:0.88rem; color:var(--slate-600); margin-top:0.3rem;">SMP Takhassus Al-Qur’an dan SMA An Nida’ IBS (wajib mukim di asrama putra/putri).</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #0f766e;">
+          <span class="section-tag">Batasan Usia</span>
+          <h3 style="font-size:1.2rem; font-weight:800;">Maks. 17 &amp; 21 Tahun</h3>
+          <p style="font-size:0.88rem; color:var(--slate-600); margin-top:0.3rem;">Usia maksimal 17 tahun untuk pendaftar SMP dan 21 tahun untuk pendaftar SMA pada 1 Juli 2026.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="section-tag">Persyaratan &amp; Berkas</span>
+          <h2 class="section-title" style="font-size:1.45rem;">Kelengkapan Berkas Fisik</h2>
+          <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:1rem;">Diserahkan ke panitia PSB saat daftar ulang atau kedatangan santri ke pondok:</p>
+          <ul style="padding-left:1.2rem; font-size:0.92rem; color:var(--slate-700); display:grid; gap:0.55rem;">
+            <li>Fotokopi <strong>Kartu Keluarga (KK)</strong> — 1 lembar</li>
+            <li>Fotokopi <strong>Akta Kelahiran</strong> — 1 lembar</li>
+            <li>Fotokopi <strong>Ijazah / Surat Keterangan Lulus (SKL)</strong> — 1 lembar</li>
+            <li>Fotokopi <strong>NISN</strong> dan <strong>Transkrip Nilai / Rapor</strong> terakhir</li>
+            <li>Fotokopi <strong>KTP Orang Tua / Wali</strong> (Ayah &amp; Ibu) — 1 lembar</li>
+            <li><strong>Pas Foto Hitam Putih ukuran 3×4</strong> — 6 lembar</li>
+            <li>Mengisi surat pernyataan kesanggupan menaati tata tertib pondok</li>
+          </ul>
+        </div>
+
+        <div class="card" style="background: var(--emerald-950); color: var(--white); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="badge" style="margin-bottom:0.75rem;">Langkah Pendaftaran Online</span>
+            <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:0.65rem;">Pilih Formulir Sesuai Jenjang</h2>
+            <p style="font-size:0.9rem; color:#d1fae5; margin-bottom:1.5rem;">Klik salah satu tombol di bawah ini untuk mengisi formulir pendaftaran online resmi:</p>
+
+            <div style="display:grid; gap:0.85rem; margin-bottom:1.75rem;">
+              <a href="https://docs.google.com/forms/d/14U81q9OL_41XEBkNtOe6TUa1j1L3Xab7s8esWfuWBwo/viewform?edit_requested=true" target="_blank" class="btn-amber" style="text-align:center;">
+                Isi Formulir Pendaftaran SMP →
+              </a>
+              <a href="https://docs.google.com/forms/d/1UMia1M9XS2ulcPHJBgDKZtcfy4AIEwxFQ9GzkJxvM6Q/viewform?edit_requested=true" target="_blank" style="background:var(--white); color:var(--emerald-950); font-weight:800; font-size:0.875rem; padding:0.75rem 1.35rem; border-radius:10px; text-align:center; display:block;">
+                Isi Formulir Pendaftaran SMA →
+              </a>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid rgba(255,255,255,0.15); padding-top:1.25rem;">
+            <p style="font-size:0.82rem; color:var(--amber-400); font-weight:700; margin-bottom:0.6rem;">Konfirmasi &amp; Konsultasi WhatsApp Panitia:</p>
+            <div style="display:grid; gap:0.5rem; font-size:0.88rem;">
+              <a href="https://wa.me/6287777301058" target="_blank" style="background:rgba(255,255,255,0.1); padding:0.6rem 0.9rem; border-radius:8px; display:flex; justify-content:space-between;">
+                <span>Pengurus Putra</span>
+                <strong>0877-7730-1058</strong>
+              </a>
+              <a href="https://wa.me/6282324610221" target="_blank" style="background:rgba(255,255,255,0.1); padding:0.6rem 0.9rem; border-radius:8px; display:flex; justify-content:space-between;">
+                <span>Pengurus Putri</span>
+                <strong>0823-2461-0221</strong>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">An Nida’ Islamic Boarding School</div>
+          <p style="font-size: 0.85rem; line-height: 1.6;">
+            Jl. Raya Banyumas km. 09 Dusun Tawangsari, Desa Krasak, Kecamatan Selomerto, Kabupaten Wonosobo, Provinsi Jawa Tengah 56361.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Halaman</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil &amp; Sejarah</a></li>
+            <li><a href="pendidikan.html">Pendidikan (KMI)</a></li>
+            <li><a href="program.html">Program &amp; Ekskul</a></li>
+            <li><a href="prestasi.html">Prestasi Santri</a></li>
+            <li><a href="psb.html">Info PSB 2026/2027</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Kontak &amp; Media Sosial</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6287777301058" target="_blank">WA Putra: 0877-7730-1058</a></li>
+            <li><a href="https://wa.me/6282324610221" target="_blank">WA Putri: 0823-2461-0221</a></li>
+            <li><a href="https://www.instagram.com/annida_ibswonosobo?igsh=MWh0enhuZXF3dGo2bA==" target="_blank">@annida_ibswonosobo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Yayasan An Nida’ Wonosobo — An Nida’ Islamic Boarding School.
+      </div>
+    </div>
+  </footer>
+  <script>
+    function toggleMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    }
+    
+  </script>
+</body>
+</html>

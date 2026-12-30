@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil &amp; Sejarah | An Nida’ Islamic Boarding School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --stone-50: #fafaf9;
+      --stone-100: #f5f5f4;
+      --stone-200: #e7e5e4;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--stone-50);
+      color: var(--slate-900);
+      line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--stone-200);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-img { width: 46px; height: 46px; object-fit: contain; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--emerald-950); display: block; line-height: 1.2; }
+    .brand-sub { font-size: 0.75rem; color: var(--slate-500); display: block; }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: 0.9rem; font-weight: 600; color: var(--slate-600); }
+    .nav-links a:hover, .nav-links a.active { color: var(--emerald-800); }
+    .btn-primary {
+      background: var(--emerald-800);
+      color: var(--white);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--emerald-900); }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--stone-200); padding: 0.45rem 0.65rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .mobile-menu { display: none; background: var(--white); border-top: 1px solid var(--stone-200); padding: 1rem 1.25rem; }
+    .mobile-menu a { display: block; padding: 0.6rem 0; font-weight: 600; color: var(--slate-700); border-bottom: 1px solid var(--stone-100); }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 70%, #115e59 100%);
+      color: var(--white);
+      padding: 4rem 0 3.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--amber-400);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .page-header h1 { font-size: 2.35rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
+    .page-header p { color: #d1fae5; max-width: 680px; font-size: 1rem; }
+
+    /* SUB NAV */
+    .sub-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--stone-200);
+      padding: 0.85rem 0;
+    }
+    .sub-nav-list {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+    .sub-nav-list a:hover { color: var(--emerald-800); }
+
+    section { padding: 4rem 0; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-700);
+      margin-bottom: 0.4rem;
+    }
+    .section-title { font-size: 1.85rem; font-weight: 800; color: var(--slate-900); margin-bottom: 1rem; }
+
+    /* TIMELINE SEJARAH */
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .prose p { color: var(--slate-700); margin-bottom: 1.15rem; font-size: 0.96rem; }
+    .timeline {
+      border-left: 3px solid var(--emerald-700);
+      padding-left: 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--stone-200);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.95rem;
+      top: 1.4rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--amber-500);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--emerald-700);
+    }
+    .timeline-year {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--emerald-800);
+      background: var(--emerald-50);
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+    }
+    .timeline-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .timeline-item p { font-size: 0.875rem; color: var(--slate-600); }
+
+    /* BIOGRAFI PENDIRI */
+    .founder-section { background: var(--white); border-top: 1px solid var(--stone-200); border-bottom: 1px solid var(--stone-200); }
+    .founder-card {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.25rem;
+      background: var(--stone-50);
+      border: 1px solid var(--stone-200);
+      border-radius: 20px;
+      padding: 2rem;
+      align-items: start;
+    }
+    .founder-profile-box {
+      background: linear-gradient(160deg, var(--emerald-950), var(--emerald-800));
+      color: var(--white);
+      border-radius: 16px;
+      padding: 1.75rem;
+      text-align: center;
+    }
+    .founder-monogram {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid var(--amber-400);
+      color: var(--amber-400);
+      font-size: 1.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .founder-profile-box h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .founder-profile-box span { font-size: 0.8rem; color: var(--emerald-100); display: block; margin-bottom: 1.25rem; }
+    .sanad-list { text-align: left; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1rem; font-size: 0.8rem; color: #d1fae5; }
+    .sanad-list li { list-style: none; margin-bottom: 0.45rem; padding-left: 1rem; position: relative; }
+    .sanad-list li::before { content: "•"; position: absolute; left: 0; color: var(--amber-400); }
+
+    /* VISI MISI TUJUAN */
+    .visi-banner {
+      background: var(--emerald-950);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .visi-banner span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-400); }
+    .visi-banner blockquote { font-size: 1.6rem; font-weight: 800; margin-top: 0.65rem; line-height: 1.35; }
+    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+    .vm-card {
+      background: var(--white);
+      border: 1px solid var(--stone-200);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+    .vm-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--emerald-900); margin-bottom: 1rem; }
+    .numbered-list { list-style: none; display: grid; gap: 0.85rem; }
+    .numbered-list li {
+      display: flex;
+      gap: 0.85rem;
+      align-items: start;
+      font-size: 0.92rem;
+      color: var(--slate-700);
+    }
+    .num-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+
+    /* FOOTER */
+    footer { background: #020617; color: #94a3b8; padding: 3.5rem 0 2rem; font-size: 0.875rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid #1e293b; }
+    .footer-title { color: var(--white); font-weight: 700; margin-bottom: 0.85rem; font-size: 0.95rem; }
+    .footer-links { list-style: none; display: grid; gap: 0.5rem; }
+    .footer-links a:hover { color: var(--white); }
+    .copyright { text-align: center; padding-top: 1.5rem; font-size: 0.8rem; color: #64748b; }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+      .history-grid, .founder-card, .vm-grid, .footer-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Logo An Nida IBS" class="brand-img" />
+        <div>
+          <span class="brand-title">An Nida' IBS</span>
+          <span class="brand-sub">Selomerto, Wonosobo</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="profil.html" class="active">Profil &amp; Sejarah</a>
+        <a href="pendidikan.html">Pendidikan (KMI)</a>
+        <a href="program.html">Program</a>
+        <a href="prestasi.html">Prestasi</a>
+      </nav>
+
+      <a href="psb.html" class="btn-primary nav-cta">Info PSB 2026</a>
+      <button class="menu-toggle" onclick="toggleMenu()">Menu</button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil &amp; Sejarah</a>
+      <a href="pendidikan.html">Pendidikan (KMI)</a>
+      <a href="program.html">Program Unggulan</a>
+      <a href="prestasi.html">Prestasi Santri</a>
+      <a href="psb.html" style="color: var(--emerald-800);">Info PSB 2026</a>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <span class="badge">Profil Lembaga</span>
+      <h1>Sejarah, Pendiri &amp; Arah Pendidikan</h1>
+      <p>Mengenal perjalanan berdirinya An Nida’ Islamic Boarding School Wonosobo, sosok pengasuh, serta visi mencetak generasi <em>Mundzirul Qoum</em>.</p>
+    </div>
+  </div>
+
+  <!-- SUB NAVIGATION -->
+  <div class="sub-nav">
+    <div class="container sub-nav-list">
+      <a href="#sejarah">Sejarah Berdiri</a>
+      <a href="#pendiri">Biografi Pendiri &amp; Pengasuh</a>
+      <a href="#visi-misi">Visi, Misi &amp; Tujuan</a>
+    </div>
+  </div>
+
+  <!-- SEJARAH BERDIRI -->
+  <section id="sejarah">
+    <div class="container history-grid">
+      <div class="prose">
+        <span class="section-tag">Jejak Langkah</span>
+        <h2 class="section-title">Sejarah Berdirinya An Nida’ Wonosobo</h2>
+        <p>
+          An Nida’ Islamic Boarding School berdiri atas inisiatif dan gagasan luhur para Kyai yang tergabung dalam <strong>P4SK (Persatuan Pengasuh Pondok Pesantren Salafiyyah dan Kholafiyyah) Kabupaten Wonosobo</strong> sebagai wadah pendidikan yang memadukan tradisi pesantren salaf dengan sistem modern.
+        </p>
+        <p>
+          Untuk mewujudkan cita-cita tersebut, para Kyai P4SK memberikan amanah kepemimpinan dan pengasuhan pesantren kepada <strong>Abah Kyai Rakhmat Salim</strong>. Pada masa awal berdirinya, kegiatan pesantren berlangsung dalam kesederhanaan dengan jumlah santri yang sangat terbatas.
+        </p>
+        <p>
+          Fasilitas awal pesantren hanya berupa satu bangunan asrama berdinding bambu berukuran 5 × 7 meter yang berdiri tepat di atas kolam ikan, serta ruang belajar mengaji seluas 6 × 7 meter yang menyatu dengan kediaman pengasuh. Dari kesederhanaan itulah pendidikan keislaman, tahfidz, dan karakter santri terus tumbuh hingga berkembang menjadi lembaga pendidikan terpadu jenjang SMP dan SMA.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-year">Fase Rintisan</span>
+          <h3>Gagasan Para Kyai P4SK Wonosobo</h3>
+          <p>Amanah pengasuhan diberikan kepada Abah Kyai Rakhmat Salim dengan bangunan asrama bambu 5×7 m di atas kolam ikan dan ruang mengaji 6×7 m.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">Tahun 2009</span>
+          <h3>Piagam Penyelenggaraan Kemenag</h3>
+          <p>Memperoleh pengakuan resmi dari Kementerian Agama Kabupaten Wonosobo melalui Piagam Penyelenggaraan Pondok Pesantren.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">Tahun 2012</span>
+          <h3>Legalitas Badan Hukum Yayasan</h3>
+          <p>Resmi berbadan hukum berdasarkan Akta Notaris Nomor 06 Tahun 2012 dengan nama Yayasan An Nida’ Wonosobo.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">Pengembangan Modern</span>
+          <h3>Integrasi SMP, SMA &amp; Sistem KMI</h3>
+          <p>Berkembang menjadi An Nida’ Islamic Boarding School di Dusun Tawangsari, Desa Krasak, Selomerto dengan kurikulum nasional terpadu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIOGRAFI PENDIRI -->
+  <section id="pendiri" class="founder-section">
+    <div class="container">
+      <span class="section-tag">Sosok Pengasuh</span>
+      <h2 class="section-title">Biografi Abah Kyai Rakhmat Salim</h2>
+
+      <div class="founder-card">
+        <div class="founder-profile-box">
+          <div class="founder-monogram">RS</div>
+          <h3>Abah Kyai Rakhmat Salim</h3>
+          <span>Pendiri &amp; Pengasuh PP An Nida’ Wonosobo</span>
+          <ul class="sanad-list">
+            <li>Lahir di Wonosobo, 18 April 1978</li>
+            <li>Putra Bpk. Ahmad Saefudin &amp; Ibu Zaenab</li>
+            <li>Alumni PP Al-Mubarok Manggisan</li>
+            <li>Alumni PP Darul Falah Temanggung</li>
+            <li>Alumni PP As-Salafiyyah Mlangi</li>
+            <li>Alumni PP Darussalam Gontor Ponorogo</li>
+          </ul>
+        </div>
+
+        <div class="prose">
+          <p>
+            <strong>Abah Kyai Rakhmat Salim</strong> lahir di Kabupaten Wonosobo pada 18 April 1978 dari pasangan Bapak Ahmad Saefudin dan Ibu Zaenab. Sejak masa muda, beliau menempuh perjalanan panjang menuntut ilmu di berbagai pesantren terkemuka di Jawa Tengah, Yogyakarta, hingga Jawa Timur.
+          </p>
+          <p>
+            Sanad keilmuan beliau ditempa melalui tradisi keilmuan kitab kuning (Salafiyyah) di <strong>PP Al-Mubarok Manggisan Wonosobo</strong>, <strong>PP Darul Falah Temanggung</strong>, dan <strong>PP As-Salafiyyah Mlangi Yogyakarta</strong>, kemudian disempurnakan dengan sistem pendidikan modern (Kholafiyyah) di <strong>Pondok Modern Darussalam Gontor Ponorogo</strong>.
+          </p>
+          <p>
+            Perpaduan dua tradisi besar pesantren inilah yang menjadi fondasi utama kurikulum di An Nida’ Islamic Boarding School: menjaga kedalaman khazanah turats dan hafalan Al-Qur’an sekaligus menanamkan kedisiplinan, kecakapan bahasa Arab-Inggris, serta wawasan global.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISI MISI TUJUAN -->
+  <section id="visi-misi">
+    <div class="container">
+      <div class="visi-banner">
+        <span>Visi An Nida’ Islamic Boarding School</span>
+        <blockquote>“Unggul Dalam Pendidikan Keislaman, Berwawasan Global dan Berkarakter Al-Qur’an”</blockquote>
+      </div>
+
+      <div class="vm-grid">
+        <div class="vm-card">
+          <h3>Misi Pendidikan</h3>
+          <ol class="numbered-list">
+            <li><span class="num-badge">1</span><span>Menyelenggarakan pendidikan Islam yang integratif antara ilmu syar’i, Al-Qur’an, dan ilmu pengetahuan modern.</span></li>
+            <li><span class="num-badge">2</span><span>Membentuk santri yang berakhlakul karimah, berjiwa ikhlas, sederhana, mandiri, dan berukhuwah Islamiyah.</span></li>
+            <li><span class="num-badge">3</span><span>Mengembangkan penguasaan bahasa Arab dan bahasa Inggris sebagai kunci wawasan global.</span></li>
+            <li><span class="num-badge">4</span><span>Mendorong prestasi akademik dan non-akademik santri di tingkat daerah, nasional, maupun internasional.</span></li>
+          </ol>
+        </div>
+
+        <div class="vm-card">
+          <h3>Tujuan Pendidikan</h3>
+          <ol class="numbered-list">
+            <li><span class="num-badge">1</span><span>Melahirkan generasi <strong>Mundzirul Qoum</strong> (pemimpin umat yang mencerahkan masyarakat).</span></li>
+            <li><span class="num-badge">2</span><span>Mencetak penghafal Al-Qur’an (Hafidz/Hafidzah) yang memahami kandungan ajarannya dalam kehidupan sehari-hari.</span></li>
+            <li><span class="num-badge">3</span><span>Membekali santri kemampuan membaca dan memahami kitab kuning (Turats) secara mandiri.</span></li>
+            <li><span class="num-badge">4</span><span>Menyiapkan lulusan SMP dan SMA yang siap melanjutkan studi ke perguruan tinggi unggulan dalam maupun luar negeri.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">An Nida’ Islamic Boarding School</div>
+          <p style="font-size: 0.85rem; line-height: 1.6;">
+            Jl. Raya Banyumas km. 09 Dusun Tawangsari, Desa Krasak, Kecamatan Selomerto, Kabupaten Wonosobo, Provinsi Jawa Tengah 56361.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Halaman</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil &amp; Sejarah</a></li>
+            <li><a href="pendidikan.html">Pendidikan (KMI)</a></li>
+            <li><a href="program.html">Program &amp; Ekskul</a></li>
+            <li><a href="prestasi.html">Prestasi Santri</a></li>
+            <li><a href="psb.html">Info PSB 2026/2027</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Kontak PSB</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6287777301058" target="_blank">WA Putra: 0877-7730-1058</a></li>
+            <li><a href="https://wa.me/6282324610221" target="_blank">WA Putri: 0823-2461-0221</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Yayasan An Nida’ Wonosobo — An Nida’ Islamic Boarding School.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
